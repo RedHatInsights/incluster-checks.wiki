@@ -1,17 +1,12 @@
 ## Description
-Briefly explain the purpose of the rule and what it validates.
-
-## Prerequisites
-List any required setup, configurations, or dependencies.
+The rule validates that the framework can successfully communicate with etcd, which serves as the primary data store for all cluster state information in Kubernetes/OpenShift.
 
 ## Impact 
-Describe the potential risks or consequences if the detected issues are not resolved.
-
-## Root Cause
-Outline common scenarios that may lead to the failure or alert.
+If this rule failing, the OpenShift cluster's database is unreachable
 
 ## Diagnostics
-Provide troubleshooting steps and methods for investigating the issue.
+Running the following command on ETCD pod with 'openshift-etcd' namespace:
+`etcdctl version`
 
 ## Solution
 Detail the recommended fixes, workarounds, or version-specific resolutions.
