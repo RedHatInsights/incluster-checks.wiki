@@ -4,7 +4,7 @@ This wiki provides detailed documentation for all implemented in-cluster health-
 
 When adding documentation for a new rule, please structure the page according to the following template:
 
-Title - `<Domain name> - <Rule title>`
+**Title **of the wiki page should be set as: `<Domain name> - <Rule title>`
 
 ## Description
 Briefly explain the purpose of the rule and what it validates.
