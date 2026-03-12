@@ -1,20 +1,26 @@
-Welcome to the technical knowledge base for in-cluster-checks rules!
+Welcome to the **technical knowledge base for in-cluster-checks rules**.
 
-This wiki contains detailed documentation for implemented in-cluster health check rules.
+This wiki provides detailed documentation for all implemented in-cluster health-check rules.
 
-## Documentation Format
-Each rule page should includes:
+When adding documentation for a new rule, please structure the page according to the following template:
 
-**Description** - Purpose and scope of the rule
+## Description
+Briefly explain the purpose of the rule and what it validates.
 
-**Prerequisites** - Required setup and dependencies
+## Prerequisites
+List any required setup, configurations, or dependencies.
 
-**Impact** - Risks if detected issues remain unresolved
+## Impact 
+Describe the potential risks or consequences if the detected issues are not resolved.
 
-**Root Cause** - Common failure scenarios
+## Root Cause
+Outline common scenarios that may lead to the failure or alert.
 
-**Diagnostics** - Troubleshooting and investigation steps
+## Diagnostics
+Provide troubleshooting steps and methods for investigating the issue.
 
-**Solution** - Fixes, workarounds, or version-specific resolutions
+## Solution
+Detail the recommended fixes, workarounds, or version-specific resolutions.
 
-**Resources** - Links to related documentation and KB articles
+## Resources
+Include links to related documentation, knowledge-base articles, or external references.
