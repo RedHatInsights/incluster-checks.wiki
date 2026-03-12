@@ -1,23 +1,20 @@
-# Description:
+## Description
+Briefly explain the purpose of the rule and what it validates.
 
-Purpose and scope of the rule
+## Prerequisites
+List any required setup, configurations, or dependencies.
 
+## Impact 
+Describe the potential risks or consequences if the detected issues are not resolved.
 
-# Prerequisites:
+## Root Cause
+Outline common scenarios that may lead to the failure or alert.
 
-Required setup and dependencies
+## Diagnostics
+Provide troubleshooting steps and methods for investigating the issue.
 
-# Impact:
-Risks if detected issues remain unresolved
+## Solution
+Detail the recommended fixes, workarounds, or version-specific resolutions.
 
-# Root Cause:
-Common failure scenarios
-
-# Diagnostics:
-Troubleshooting and investigation steps
-
-# Solution:
-Fixes, workarounds, or version-specific resolutions
-
-# Resources:
-Links to related documentation and KB articles
+## Resources
+Include links to related documentation, knowledge-base articles, or external references.
