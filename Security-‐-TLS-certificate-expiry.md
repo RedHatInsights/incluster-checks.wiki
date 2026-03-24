@@ -1,5 +1,3 @@
-# Security ‐ TLS certificate expiry
-
 ## Description
 
 This rule checks if all TLS certificates stored in Kubernetes secrets are valid and not expiring soon. It retrieves all secrets of type `kubernetes.io/tls` across all namespaces and validates their `tls.crt` data.
