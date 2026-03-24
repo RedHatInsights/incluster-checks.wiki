@@ -90,4 +90,4 @@ systemctl restart chronyd
 ## Resources
 
 - [OpenShift - Recovering from expired control plane certificates](https://docs.openshift.com/container-platform/latest/backup_and_restore/control_plane_backup_and_restore/disaster_recovery/scenario-3-expired-certs.html)
-- [OpenShift - Understanding certificate rotation](https://docs.redhat.com/en/documentation/openshift_container_platform/4.18/html/security_and_compliance/cert-types-proxy-certificates)
+- [OpenShift - Certificate types and descriptions](https://docs.redhat.com/en/documentation/openshift_container_platform/4.14/html/security_and_compliance/certificate-types-and-descriptions)
