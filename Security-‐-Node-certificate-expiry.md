@@ -31,39 +31,50 @@ Expired or soon-to-expire node certificates can cause severe cluster disruptions
 ## Diagnostics
 
 Check the expiry date of node certificates using `openssl`:
-
+```bash
 openssl x509 -enddate -noout -in /var/lib/kubelet/pki/kubelet-client-current.pem
 openssl x509 -enddate -noout -in /var/lib/kubelet/pki/kubelet-server-current.pem
-openssl x509 -enddate -noout -in /etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-serving-.crt
-openssl x509 -enddate -noout -in /etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-peer-.crt
 
+ls /etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/ 
+openssl x509 -enddate -noout -in /etc/kubernetes/static-pod-certs/secrets/etcd-all-certs/etcd-serving-<node-name>.crt
+```
 
 
 Check for pending or denied CSRs:
-
-oc get csr | grep -i pending
-
+```bash
+oc get csr | grep -I pending
+```
 
 
 Verify node time synchronization:
-
+```bash
 timedatectl status
 chronyc tracking
-
+```
 
 
 ## Solution
 
 1. **Approve pending CSRs** if certificate rotation requests are waiting:
+```bash
 oc get csr -o name | xargs oc adm certificate approve
-
+```
 
 
 2. **Force certificate rotation** by deleting the current kubelet certificates (kubelet will request new ones on restart):
 On the affected node:
+```bash
+# Backup current certs
+mv /var/lib/kubelet/pki/kubelet-client-current.pem /var/lib/kubelet/pki/kubelet-client-current.pem.bak
+mv /var/lib/kubelet/pki/kubelet-server-current.pem /var/lib/kubelet/pki/kubelet-server-current.pem.bak
+
+# Delete expired certs
 rm /var/lib/kubelet/pki/kubelet-client-current.pem
 rm /var/lib/kubelet/pki/kubelet-server-current.pem
+
+# Restart kubelet service
 systemctl restart kubelet
+```
 
 
 Then approve the new CSRs from the cluster.
