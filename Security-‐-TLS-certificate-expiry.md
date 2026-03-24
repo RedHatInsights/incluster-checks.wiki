@@ -7,6 +7,7 @@ The rule warns if any TLS certificate will expire within **14 days** and fails i
 ## Prerequisites
 
 - Cluster-level access to list secrets across all namespaces (`oc get secret --field-selector=type=kubernetes.io/tls -A`).
+- `openssl` and `oc` should be available.
 
 ## Impact
 
@@ -27,56 +28,56 @@ Expired TLS certificates in Kubernetes secrets can cause:
 
 List all TLS secrets and inspect their certificates:
 
-List all TLS secrets across namespaces
+```bash
+# List all TLS secrets across namespaces
 oc get secret --field-selector=type=kubernetes.io/tls -A
+```
 
-Inspect a specific TLS secret's certificate
+```bash
+# Inspect a specific TLS secret's certificate
+# Use -text instead of -enddate for full certificate details
 oc get secret <secret-name> -n <namespace> -o jsonpath='{.data.tls.crt}' | base64 -d | openssl x509 -enddate -noout
-
-Check full certificate details
-oc get secret <secret-name> -n <namespace> -o jsonpath='{.data.tls.crt}' | base64 -d | openssl x509 -text -noout
-
-
+```
 
 If using cert-manager, check certificate status:
-
+```bash
 oc get certificates -A
 oc describe certificate <cert-name> -n <namespace>
-
+```
 
 
 ## Solution
 
 1. **Renew manually created certificates** by generating a new certificate and updating the secret:
-oc create secret tls <secret-name> -n <namespace> 
-
---cert=new-tls.crt --key=new-tls.key 
-
---dry-run=client -o yaml | oc apply -f -
-
-
+```bash
+oc create secret tls <secret-name> -n <namespace> \
+  --cert=new-tls.crt --key=new-tls.key \
+  --dry-run=client -o yaml | oc apply -f -
+```
 
 2. **Fix cert-manager renewals** if cert-manager is in use:
-Check certificate status
+```bash
+# Check certificate status
 oc get certificates -A
 
-Trigger manual renewal
-oc delete certificaterequest <request-name> -n <namespace>
+# Trigger manual renewal
+oc annotate certificate <cert-name> -n <namespace> cert-manager.io/issueTime="$(date -u +%Y-%m-%dT%H:%M:%SZ)" --overwrite
 
-
+# Or, use the cmctl CLI:
+cmctl renew <cert-name> -n <namespace>
+```
 
 3. **Remove orphaned secrets** that are no longer referenced by any application or route:
-Identify which resources reference the secret
+```bash
+# Identify which resources reference the secret
 oc get routes,ingress -A -o json | grep <secret-name>
-
-
+```
 
 4. **Update routes** if a route is using an expired TLS secret, update the route with a renewed certificate:
-oc create route edge <route-name> --service=<service-name> 
-
---cert=new-tls.crt --key=new-tls.key
-
-
+```bash
+oc patch route <route-name> -n <namespace> --type=merge -p \
+  "{\"spec\":{\"tls\":{\"certificate\":\"$(cat new-tls.crt)\",\"key\":\"$(cat new-tls.key)\"}}}"
+```
 
 ## Resources
 
