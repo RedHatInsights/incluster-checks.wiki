@@ -41,7 +41,22 @@ oc get secret kube-apiserver-to-kubelet-signer -n openshift-kube-apiserver-opera
 oc get secret kube-apiserver-to-kubelet-signer -n openshift-kube-apiserver-operator \
   -o jsonpath='{.data.tls\.crt}' | base64 -d | openssl x509 -enddate -noout
 
-Solution
+Check kube-apiserver-operator status:
+
+
+# Check operator health
+oc get clusteroperator kube-apiserver
+
+# Review operator logs for rotation failures
+oc logs -n openshift-kube-apiserver-operator \
+  deployment/kube-apiserver-operator --tail=100 | grep -i "signer\|rotation\|certificate"
+Check CA rotation history:
+
+# Check secret age and recent updates
+oc get secret kube-apiserver-to-kubelet-signer -n openshift-kube-apiserver-operator \
+  -o jsonpath='{.metadata.creationTimestamp}{"\n"}'
+
+## Solution
 1. Verify operator health
 Ensure kube-apiserver-operator is running correctly:
 
@@ -70,7 +85,7 @@ If the issue is due to a known bug in your OpenShift version that has been fixed
 5. Contact Red Hat Support
 If CA expiry is imminent (< 7 days), contact Red Hat Support immediately. This is a critical situation requiring expert assistance.
 
-Resources
+## Resources
 [OpenShift - Certificate types and descriptions](https://docs.redhat.com/en/documentation/openshift_container_platform/4.14/html/security_and_compliance/certificate-types-and-descriptions)
 [OpenShift - Recovering from expired control plane certificates](https://docs.openshift.com/container-platform/latest/backup_and_restore/control_plane_backup_and_restore/disaster_recovery/scenario-3-expired-certs.html)
 [Red Hat Support - Understanding certificate rotation in OpenShift](https://access.redhat.com/articles/5651341)
