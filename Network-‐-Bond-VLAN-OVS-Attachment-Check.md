@@ -1,0 +1,67 @@
+## Description
+
+This rule checks if VLAN interfaces explicitly configured for OVS are properly attached to the OVS bridge. It identifies OVS VLANs from NodeNetworkConfigurationPolicy (NNCP) resources and NetworkManager ovs-port type connections, then verifies they are present in the OVS bridge port list.
+
+The rule fails if any OVS-configured VLAN interface is detached from the OVS bridge. Only checks VLANs with type `ovs-port` (VLANs for storage networks, BMC, SR-IOV, or external systems are excluded).
+
+## Prerequisites
+
+- OpenShift cluster with OVN-Kubernetes networking
+- VLAN interfaces configured on nodes
+- Open vSwitch installed
+- NetworkManager managing network interfaces
+- Commands: `nmcli`, `ovs-vsctl`
+
+## Impact
+
+When OVS-configured VLANs are detached from the OVS bridge:
+
+- **Node NotReady state** - Node becomes NotReady and cannot run workloads
+- **Network connectivity loss** - VLAN traffic not forwarded through OVS datapath
+- **Pod communication failures** - Pods cannot communicate via VLAN networks
+- **OVN-Kubernetes malfunction** - OVN datapath incomplete, ovs-if-phys0 interface becomes inactive
+- **Node network isolation** - Node loses connectivity on detached VLANs
+- **Service disruption** - Applications relying on VLAN networking fail
+
+This is a critical issue that can cause complete loss of network connectivity and cluster node failures.
+
+## Root Cause
+
+Common scenarios causing VLAN detachment:
+
+- MachineConfig Running nmcli Commands
+- NetworkManager Profile Deactivation
+- OVS Configuration Loss
+- Interface Rename or Recreation
+- NNCP Application Failure
+
+## Diagnostics
+
+Check which VLAN interfaces are configured for OVS and whether they are attached to the OVS bridge:
+
+```bash
+# List OVS bridges
+ovs-vsctl list-br
+
+# List all ports on the external bridge (usually br-ex)
+ovs-vsctl list-ports br-ex
+
+# Check if VLAN interface exists and is UP
+ip link show bond0.110
+
+# Check VLAN connection type in NetworkManager
+nmcli -t -f TYPE,DEVICE,STATE connection show bond0.110
+
+# List all ovs-port type connections
+nmcli connection show | grep ovs-port
+
+# Check if VLAN is defined in NNCP (cluster-wide configuration)
+oc get nodenetworkconfigurationpolicies.nmstate.io -A -o yaml | grep -A5 bond0.110
+```
+
+The VLAN should appear in both the OVS bridge port list and as an active ovs-port connection in NetworkManager.
+
+## Resources
+
+- [Open vSwitch Documentation](https://docs.openvswitch.org/)
+- [OpenShift - OVN-Kubernetes network provider](https://docs.openshift.com/container-platform/latest/networking/ovn_kubernetes_network_provider/about-ovn-kubernetes.html)
