@@ -1,3 +1,5 @@
+# Check kubelet CA certificate expiry
+
 ## Description
 
 This check validates the expiration date of the kubelet CA (Certificate Authority) certificate in OpenShift clusters.
@@ -10,13 +12,6 @@ This check validates the expiration date of the kubelet CA (Certificate Authorit
 **Severity:** CRITICAL
 
 **Failure threshold:** 30 days remaining
-
-**Why it matters:**
-The kubelet CA is critical for cluster node authentication. If it expires:
-- All kubelet node certificates become invalid immediately
-- Cluster authentication breaks completely
-- All nodes lose communication with the API server
-- Cluster becomes non-functional
 
 **Background:**
 - Kubelet CA is valid for 365 days
@@ -160,7 +155,6 @@ oc get csr
 
 ## Resources
 
-- [OpenShift Certificate Management Documentation](https://docs.openshift.com/container-platform/latest/security/certificates/replacing-default-ingress-certificate.html)
-- [Kubernetes PKI Certificates and Requirements](https://kubernetes.io/docs/setup/best-practices/certificates/)
-- Red Hat Support: Open a support case for CA rotation assistance
-- [OpenShift Certificate Expiry Monitoring](https://docs.openshift.com/container-platform/latest/security/certificate_types_descriptions/proxy-certificates.html)
+- [OpenShift Certificate Renewal Documentation](https://docs.redhat.com/en/documentation/openshift_container_platform/4.21/html-single/security_and_compliance/index#renewal-2)
+- [Red Hat Customer Portal - Open Support Case](https://access.redhat.com/support/cases/#/case/new)
+- [OpenShift Certificate Management Overview](https://docs.openshift.com/container-platform/latest/security/certificate_types_descriptions/index.html)
