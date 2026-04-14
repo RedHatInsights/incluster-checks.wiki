@@ -13,7 +13,7 @@ This rule compares DNS configuration across all nodes to detect mismatches that 
 
 DNS configuration mismatches across nodes can cause:
 
-- **Node NotReady state** - If caused by MachineConfig with `nmcli con up` on OVS VLANs, nodes can go NotReady (case 03648575: 3 nodes NotReady after reboot)
+- **Node NotReady state** - If caused by MachineConfig with `nmcli con up` on OVS VLANs, nodes can go NotReady 
 - **OVS VLAN detachment** - MachineConfig attempting to fix DNS can detach bond VLANs from OVS bridge, breaking cluster networking
 - **Inconsistent name resolution** - Different nodes may resolve hostnames to different IP addresses
 - **Application connectivity issues** - Pods on different nodes may experience different DNS behavior
@@ -29,7 +29,7 @@ DNS configuration mismatches occur when bond interface DNS settings differ acros
 
 -  Manual Configuration via nmcli Commands
 -  MachineConfig File Differences
--  MachineConfig with nmcli Commands (Known Issue)
+-  MachineConfig with nmcli Commands
 
 ## Diagnostics
 
