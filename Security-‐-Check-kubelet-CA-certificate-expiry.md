@@ -1,5 +1,3 @@
-# Check kubelet CA certificate expiry
-
 ## Description
 
 This check validates the expiration date of the kubelet CA (Certificate Authority) certificate in OpenShift clusters.
