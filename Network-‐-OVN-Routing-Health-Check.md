@@ -54,8 +54,8 @@ The node should have routes via the OVN management interface (ovn-k8s-mp0 or ovn
 
 ## Resources
 
-- [KB 7053694 - Routing issues with routingViaHost and secondary interfaces](https://access.redhat.com/solutions/7053694)
-- [KB 6962558 - OVN-Kubernetes ignores host routes for outgoing traffic](https://access.redhat.com/solutions/6962558)
+- [Red Hat KB Article 7053694 - Routing issues with routingViaHost and secondary interfaces](https://access.redhat.com/solutions/7053694)
+- [Red Hat KB Article 6962558 - OVN-Kubernetes ignores host routes for outgoing traffic](https://access.redhat.com/solutions/6962558)
 - [OpenShift - OVN-Kubernetes network provider](https://docs.openshift.com/container-platform/latest/networking/ovn_kubernetes_network_provider/about-ovn-kubernetes.html)
 - [OpenShift - Troubleshooting network issues](https://docs.openshift.com/container-platform/latest/support/troubleshooting/troubleshooting-network-issues.html)
 - [OVN - Architecture](https://www.ovn.org/support/dist-docs/ovn-architecture.7.html)
