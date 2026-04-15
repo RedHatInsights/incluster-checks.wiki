@@ -40,7 +40,7 @@ List all bond interfaces and check their DNS configuration on each node:
 nmcli -t -f TYPE,DEVICE connection show --active | grep bond
 
 # Check DNS servers for a specific bond interface
-nmcli connection show <bond_name> | grep dns
+nmcli connection show <bond-interface> | grep dns
 
 # Compare DNS across all bond interfaces on this node
 for bond in $(nmcli -t -f DEVICE con show --active | grep bond); do
