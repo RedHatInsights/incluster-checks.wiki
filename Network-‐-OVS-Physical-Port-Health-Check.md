@@ -44,19 +44,20 @@ Check OVS physical port status and configuration:
 ```bash
 # List OVS bridges and ports
 ovs-vsctl list-br
-ovs-vsctl list-ports <bridge>
+ovs-vsctl list-ports <bridge-name>
 
 # Identify physical ports (type "system" or empty)
 ovs-vsctl --format=json --columns=name,type list interface
 
 # Check physical port link state (should be UP)
-ip link show <physical_port>
+# Replace <port-name> with your physical port (e.g., bond0, enp1s0, eth0)
+ip link show <port-name>
 
 # Check physical port IP addressing (should have NO IPv4)
-ip addr show <physical_port>
+ip addr show <port-name>
 
 # Verify IP is on bridge, not physical port
-ip addr show <bridge>
+ip addr show <bridge-name>
 ```
 
 Physical ports should be UP with no IPv4 address. The bridge (br-ex) should have the IP address.
