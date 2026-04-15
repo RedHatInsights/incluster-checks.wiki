@@ -1,8 +1,8 @@
 ## Description
 
-This rule checks if OVS physical ports attached to the external bridge are properly configured. It verifies that physical ports exist, are UP, and have no IP address assigned (IP addressing should only be on the bridge, not physical ports).
+This rule checks if OVS physical ports are properly configured on all OVS bridges with physical ports. It verifies that physical ports exist, are UP, and have no IP address assigned (IP addressing should only be on the bridge, not physical ports).
 
-The rule fails if any physical port is DOWN or has an IPv4 address. Supports all port types: bonded interfaces, ethernet interfaces, and named interfaces.
+The rule supports multi-bridge setups and validates ALL physical ports across ALL bridges. It fails if any physical port is DOWN or has an IPv4 address. Supports all port types: bonded interfaces, ethernet interfaces, and named interfaces.
 
 ## Prerequisites
 
