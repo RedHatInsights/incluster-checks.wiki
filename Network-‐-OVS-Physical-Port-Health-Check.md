@@ -50,7 +50,7 @@ ovs-vsctl list-ports <bridge-name>
 ovs-vsctl --format=json --columns=name,type list interface
 
 # Check physical port link state (should be UP)
-# Replace <port-name> with your physical port (e.g., bond0, enp1s0, eth0)
+# Replace <port-name> with your physical port
 ip link show <port-name>
 
 # Check physical port IP addressing (should have NO IPv4)
