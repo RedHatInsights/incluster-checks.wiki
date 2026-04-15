@@ -46,11 +46,13 @@ Check OVS physical port status and configuration:
 ovs-vsctl list-br
 ovs-vsctl list-ports <bridge-name>
 
-# Identify physical ports (type "system" or empty)
-ovs-vsctl --format=json --columns=name,type list interface
+# Check if a port is hardware-backed (physical port detection)
+# Physical ports have /sys/class/net/{interface}/device
+ls /sys/class/net/<port-name>/device
+# If this path exists, it's a physical port
 
 # Check physical port link state (should be UP)
-# Replace <port-name> with your physical port
+# Replace <port-name> with your physical port (e.g., bond0, enp1s0, eth0)
 ip link show <port-name>
 
 # Check physical port IP addressing (should have NO IPv4)
@@ -60,7 +62,10 @@ ip addr show <port-name>
 ip addr show <bridge-name>
 ```
 
-Physical ports should be UP with no IPv4 address. The bridge (br-ex) should have the IP address.
+**Key points:**
+- The rule checks ALL bridges with physical ports
+- Physical ports should be UP with no IPv4 address
+- The bridge should have the IP address
 
 ## Resources
 
