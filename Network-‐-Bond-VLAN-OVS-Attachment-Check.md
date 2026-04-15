@@ -40,22 +40,40 @@ Common scenarios causing VLAN detachment:
 Check which VLAN interfaces are configured for OVS and whether they are attached to the OVS bridge:
 
 ```bash
-# List OVS bridges
+# Get all active VLAN interfaces
+nmcli -t -f NAME,DEVICE connection show --active
+
+# Query NNCP resources to identify cluster-wide OVS VLAN configuration
+oc get nodenetworkconfigurationpolicies.nmstate.io -A
+
+# Get active NetworkManager connections with ovs-port type
+nmcli -t -f TYPE,DEVICE connection show --active
+
+# List all OVS bridges
 ovs-vsctl list-br
 
-# List all ports on the external bridge (usually br-ex)
+# List all ports on a bridge (used to find external bridge)
 ovs-vsctl list-ports <bridge-name>
 
+# Get interface types (used to identify physical ports)
+ovs-vsctl --format=json --columns=name,type list interface
+```
+
+### Additional Diagnostic Commands
+
+For manual troubleshooting, you can also use these commands:
+
+```bash
 # Check if VLAN interface exists and is UP
 ip link show <vlan-interface>
 
-# Check VLAN connection type in NetworkManager
-nmcli -t -f TYPE,DEVICE,STATE connection show <vlan-interface>
+# Check VLAN connection details in NetworkManager
+nmcli connection show <vlan-interface>
 
 # List all ovs-port type connections
 nmcli connection show | grep ovs-port
 
-# Check if VLAN is defined in NNCP (cluster-wide configuration)
+# View NNCP configuration for a specific VLAN
 oc get nodenetworkconfigurationpolicies.nmstate.io -A -o yaml | grep -A5 <vlan-interface>
 ```
 
