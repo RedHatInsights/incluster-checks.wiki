@@ -46,13 +46,15 @@ nmcli -t -f TYPE,DEVICE,STATE connection show | grep ovs
 nmcli connection show | grep -E "ovs-(port|interface|bridge)"
 
 # Check specific profile state
-nmcli connection show bond0.110 | grep GENERAL.STATE
+nmcli connection show <vlan-interface> | grep GENERAL.STATE
 ```
 
 All OVS-related profiles (ovs-port, ovs-interface, ovs-bridge) should have STATE=activated.
 
 ## Resources
 
+- [Red Hat KB Article 7105697 - OVS configuration failed to start after reboot](https://access.redhat.com/solutions/7105697)
+- [Red Hat KB Article 5786581 - OVS/OVN Fails to start in OpenShift 4](https://access.redhat.com/solutions/5786581)
 - [NetworkManager - Connection states](https://networkmanager.dev/docs/api/latest/nm-dbus-types.html#NMActiveConnectionState)
 - [NetworkManager - OVS interface settings](https://networkmanager.dev/docs/api/latest/settings-ovs-interface.html)
 - [OpenShift - OVN-Kubernetes network provider](https://docs.openshift.com/container-platform/latest/networking/ovn_kubernetes_network_provider/about-ovn-kubernetes.html)
