@@ -1,8 +1,8 @@
 ## Description
 
-This rule checks if VLAN interfaces explicitly configured for OVS are properly attached to the OVS bridge. It identifies OVS VLANs from NodeNetworkConfigurationPolicy (NNCP) resources and NetworkManager ovs-port type connections, then verifies they are present in the OVS bridge port list.
+This rule checks if VLAN interfaces explicitly configured for OVS are properly attached to OVS bridges. It identifies OVS VLANs from NodeNetworkConfigurationPolicy (NNCP) resources and NetworkManager ovs-port type connections, then verifies they are present in the OVS bridge port lists.
 
-The rule fails if any OVS-configured VLAN interface is detached from the OVS bridge. Only checks VLANs with type `ovs-port` (VLANs for storage networks, BMC, SR-IOV, or external systems are excluded).
+The rule supports multi-bridge setups and checks ALL bridges with physical ports. It fails if any OVS-configured VLAN interface is detached from any OVS bridge. Only checks VLANs with type `ovs-port` (VLANs for storage networks, BMC, SR-IOV, or external systems are excluded).
 
 ## Prerequisites
 
