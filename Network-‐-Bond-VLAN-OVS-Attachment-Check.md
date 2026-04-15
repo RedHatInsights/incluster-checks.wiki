@@ -44,19 +44,19 @@ Check which VLAN interfaces are configured for OVS and whether they are attached
 ovs-vsctl list-br
 
 # List all ports on the external bridge (usually br-ex)
-ovs-vsctl list-ports br-ex
+ovs-vsctl list-ports <bridge-name>
 
 # Check if VLAN interface exists and is UP
-ip link show <bond_name>
+ip link show <vlan-interface>
 
 # Check VLAN connection type in NetworkManager
-nmcli -t -f TYPE,DEVICE,STATE connection show <bond_name>
+nmcli -t -f TYPE,DEVICE,STATE connection show <vlan-interface>
 
 # List all ovs-port type connections
 nmcli connection show | grep ovs-port
 
 # Check if VLAN is defined in NNCP (cluster-wide configuration)
-oc get nodenetworkconfigurationpolicies.nmstate.io -A -o yaml | grep -A5 <bond_name>
+oc get nodenetworkconfigurationpolicies.nmstate.io -A -o yaml | grep -A5 <vlan-interface>
 ```
 
 The VLAN should appear in both the OVS bridge port list and as an active ovs-port connection in NetworkManager.
