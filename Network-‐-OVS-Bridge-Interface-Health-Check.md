@@ -50,10 +50,11 @@ Check OVS bridge status and IP addressing:
 ovs-vsctl list-br
 
 # Check bridge link state (should be UP)
-ip link show <bridge>
+# Replace <bridge-name> with your bridge (typically br-ex)
+ip link show <bridge-name>
 
 # Check bridge IP addressing (should have 169.254.x.x link-local IP)
-ip addr show <bridge> | grep inet
+ip addr show <bridge-name> | grep inet
 ```
 
 The bridge should exist, be UP, and have a link-local IP address in the 169.254.0.0/16 range.
