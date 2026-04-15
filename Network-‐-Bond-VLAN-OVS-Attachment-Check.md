@@ -52,11 +52,11 @@ nmcli -t -f TYPE,DEVICE connection show --active
 # List all OVS bridges
 ovs-vsctl list-br
 
-# List all ports on a bridge (used to find external bridge)
+# List all ports on each bridge (checked across all bridges with physical ports)
 ovs-vsctl list-ports <bridge-name>
 
-# Get interface types (used to identify physical ports)
-ovs-vsctl --format=json --columns=name,type list interface
+# Check if port is hardware-backed (physical port detection)
+ls /sys/class/net/<interface>/device
 ```
 
 ### Additional Diagnostic Commands
