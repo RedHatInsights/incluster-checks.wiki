@@ -1,6 +1,8 @@
 ## Description
 
-This rule checks if the OVS bridge interface is properly configured on OVN-Kubernetes nodes. It verifies that the bridge interface exists in NetworkManager, is in UP state, and has a link-local IP address (169.254.x.x) assigned by OVN.
+This rule checks if OVS bridge interfaces are properly configured on OVN-Kubernetes nodes. It validates ALL bridges with physical ports, verifying that each bridge interface exists, is in UP state, and has a link-local IP address (169.254.x.x) assigned by OVN.
+
+The rule supports multi-bridge setups and checks each bridge with physical ports. It fails if any bridge is DOWN or missing a link-local IP address. Different OVN deployments use different link-local subnets within the 169.254.0.0/16 range (both are valid configurations).
 
 ## Prerequisites
 
@@ -53,12 +55,11 @@ ovs-vsctl list-br
 # Replace <bridge-name> with your bridge (typically br-ex)
 ovs-vsctl list-ports <bridge-name>
 
-# Check interface types to identify physical vs patch/internal ports
-ovs-vsctl --format=json --columns=name,type list interface
-# Physical ports have type="" or type="system"
-# Patch ports have type="patch", internal have type="internal"
+# Check if ports are hardware-backed (physical port detection)
+# Physical ports have /sys/class/net/{interface}/device
+ls /sys/class/net/<port-name>/device
 
-# Check bridge link state (should be UP)
+# Check bridge link state (should be UP for all bridges with physical ports)
 ip link show <bridge-name>
 
 # Check bridge IP addressing (should have 169.254.x.x link-local IP)
