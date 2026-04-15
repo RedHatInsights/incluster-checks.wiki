@@ -60,6 +60,9 @@ The bridge should exist, be UP, and have a link-local IP address in the 169.254.
 
 ## Resources
 
+- [KB 7105697 - OVS configuration failed to start after reboot](https://access.redhat.com/solutions/7105697)
+- [KB 5786581 - OVS/OVN Fails to start in OpenShift 4](https://access.redhat.com/solutions/5786581)
+- [KB 6997922 - br-ex interface is gone after node reboot](https://access.redhat.com/solutions/6997922)
 - [Open vSwitch - Configuration FAQ](https://docs.openvswitch.org/en/latest/faq/configuration/)
 - [OpenShift - OVN-Kubernetes network provider](https://docs.openshift.com/container-platform/latest/networking/ovn_kubernetes_network_provider/about-ovn-kubernetes.html)
 - [OpenShift - Cluster Network Operator](https://docs.openshift.com/container-platform/latest/networking/cluster-network-operator.html)
