@@ -36,11 +36,8 @@ Common scenarios causing missing OVS NetworkManager connections:
 Check NetworkManager for OVS connection types:
 
 ```bash
-# List all connection types
-nmcli -t -f TYPE connection show
-
-# Show all connections to find ovs-interface and ovs-port types
-nmcli connection show | grep ovs
+# List all connection types to find ovs-interface and ovs-port types
+nmcli -t -f TYPE connection show | grep ovs
 ```
 
 The output should include both `ovs-interface` and `ovs-port` connection types.
