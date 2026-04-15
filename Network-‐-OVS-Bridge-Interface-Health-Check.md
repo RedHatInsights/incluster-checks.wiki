@@ -1,0 +1,65 @@
+## Description
+
+This rule checks if the OVS bridge interface is properly configured on OVN-Kubernetes nodes. It verifies that the bridge interface exists in NetworkManager, is in UP state, and has a link-local IP address (169.254.x.x) assigned by OVN.
+
+## Prerequisites
+
+- OpenShift cluster with OVN-Kubernetes networking
+- Open vSwitch installed and configured
+- OVS bridge created
+- Commands: `ovs-vsctl`, `ip`
+
+
+## Impact
+
+OVS bridge issues cause complete network failure:
+
+### If Bridge is DOWN:
+- **Total network loss** - No traffic can flow through node
+- **Node isolation** - Node cannot communicate with cluster
+- **All pods fail** - Pod networking completely broken
+- **Node NotReady state** - Kubelet cannot reach API server
+- **Cluster degradation** - Workloads cannot schedule on affected node
+
+### If Bridge has No IP:
+- **OVN not initialized** - OVN controller hasn't configured networking
+- **Pod network unavailable** - Pods cannot get IP addresses
+- **Inter-pod communication failure** - No pod-to-pod connectivity
+- **Service networking broken** - Services unreachable
+
+### If Bridge has Wrong IP Subnet:
+- **OVN datapath broken** - Incorrect IP range for OVN operations
+- **Routing failures** - Traffic cannot be properly forwarded
+- **Encapsulation errors** - Geneve/VXLAN tunnels fail
+
+## Root Cause
+
+Common scenarios causing bridge issues:
+
+- **Bridge link down** - OVS service stopped, bridge deleted or misconfigured, or NetworkManager connection inactive
+- **Missing IP address** - OVN controller not running, ovn-kubernetes pods not started, or network operator failure
+- **Wrong IP subnet** - Manual IP configuration on bridge or DHCP assigned non-link-local IP
+- **OVS database corruption** - Database file corrupted, bridge configuration lost, or OVS upgrade issues
+
+## Diagnostics
+
+Check OVS bridge status and IP addressing:
+
+```bash
+# Check if OVS external bridge exists
+ovs-vsctl list-br
+
+# Check bridge link state (should be UP)
+ip link show <bridge>
+
+# Check bridge IP addressing (should have 169.254.x.x link-local IP)
+ip addr show <bridge> | grep inet
+```
+
+The bridge should exist, be UP, and have a link-local IP address in the 169.254.0.0/16 range.
+
+## Resources
+
+- [Open vSwitch - Configuration FAQ](https://docs.openvswitch.org/en/latest/faq/configuration/)
+- [OpenShift - OVN-Kubernetes network provider](https://docs.openshift.com/container-platform/latest/networking/ovn_kubernetes_network_provider/about-ovn-kubernetes.html)
+- [OpenShift - Cluster Network Operator](https://docs.openshift.com/container-platform/latest/networking/cluster-network-operator.html)
