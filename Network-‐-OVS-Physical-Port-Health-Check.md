@@ -63,8 +63,8 @@ Physical ports should be UP with no IPv4 address. The bridge (br-ex) should have
 
 ## Resources
 
-- [KB 6988145 - ovs-configure.sh connects wrong interface to br-ex upon reboot](https://access.redhat.com/solutions/6988145)
-- [KB 4277661 - Node NotReady: ovs, sdn or sync pod not getting started](https://access.redhat.com/solutions/4277661)
+- [Red Hat KB Article 6988145 - ovs-configure.sh connects wrong interface to br-ex upon reboot](https://access.redhat.com/solutions/6988145)
+- [Red Hat KB Article 4277661 - Node NotReady: ovs, sdn or sync pod not getting started](https://access.redhat.com/solutions/4277661)
 - [Open vSwitch - Installation guide](https://docs.openvswitch.org/en/latest/intro/install/general/)
 - [OpenShift - OVN-Kubernetes network provider](https://docs.openshift.com/container-platform/latest/networking/ovn_kubernetes_network_provider/about-ovn-kubernetes.html)
 - [NetworkManager - OVS interface settings](https://networkmanager.dev/docs/api/latest/settings-ovs-interface.html)
