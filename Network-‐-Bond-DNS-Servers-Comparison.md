@@ -45,7 +45,7 @@ nmcli connection show <bond-interface> | grep dns
 # Compare DNS across all bond interfaces on this node
 for bond in $(nmcli -t -f DEVICE con show --active | grep bond); do
     echo "=== $bond ==="
-    nmcli con show "$bond" | grep -E "ipv[46].dns"
+    nmcli conn show "$bond" | grep -E "ipv[46].dns"
 done
 ```
 
