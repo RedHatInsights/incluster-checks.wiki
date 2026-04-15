@@ -47,6 +47,8 @@ The output should include both `ovs-interface` and `ovs-port` connection types.
 
 ## Resources
 
+- [KB 7105697 - OVS configuration failed to start after reboot](https://access.redhat.com/solutions/7105697)
+- [KB 5786581 - OVS/OVN Fails to start in OpenShift 4](https://access.redhat.com/solutions/5786581)
 - [OpenShift - OVN-Kubernetes network provider](https://docs.openshift.com/container-platform/latest/networking/ovn_kubernetes_network_provider/about-ovn-kubernetes.html)
 - [nmstate - NodeNetworkConfigurationPolicy](https://nmstate.io/)
 - [NetworkManager - nmcli reference](https://networkmanager.dev/docs/api/latest/nmcli.html)
