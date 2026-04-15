@@ -63,7 +63,7 @@ The VLAN should appear in both the OVS bridge port list and as an active ovs-por
 
 ## Resources
 
-- [KB 7070605 - NodeNetworkConfigurationPolicy degraded state with bridge mappings](https://access.redhat.com/solutions/7070605)
-- [KB 7033585 - Deleting bridge/bond/VLAN/Ethernet created by NMState Operator](https://access.redhat.com/solutions/7033585)
+- [Red Hat KB Article 7070605 - NodeNetworkConfigurationPolicy degraded state with bridge mappings](https://access.redhat.com/solutions/7070605)
+- [Red Hat KB Article 7033585 - Deleting bridge/bond/VLAN/Ethernet created by NMState Operator](https://access.redhat.com/solutions/7033585)
 - [Open vSwitch Documentation](https://docs.openvswitch.org/)
 - [OpenShift - OVN-Kubernetes network provider](https://docs.openshift.com/container-platform/latest/networking/ovn_kubernetes_network_provider/about-ovn-kubernetes.html)
