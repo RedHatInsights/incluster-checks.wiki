@@ -49,15 +49,23 @@ Check OVS bridge status and IP addressing:
 # Check if OVS external bridge exists
 ovs-vsctl list-br
 
-# Check bridge link state (should be UP)
+# Check which ports are attached to the bridge
 # Replace <bridge-name> with your bridge (typically br-ex)
+ovs-vsctl list-ports <bridge-name>
+
+# Check interface types to identify physical vs patch/internal ports
+ovs-vsctl --format=json --columns=name,type list interface
+# Physical ports have type="" or type="system"
+# Patch ports have type="patch", internal have type="internal"
+
+# Check bridge link state (should be UP)
 ip link show <bridge-name>
 
 # Check bridge IP addressing (should have 169.254.x.x link-local IP)
 ip addr show <bridge-name> | grep inet
 ```
 
-The bridge should exist, be UP, and have a link-local IP address in the 169.254.0.0/16 range.
+The bridge should exist, have physical ports attached, be UP, and have a link-local IP address in the 169.254.0.0/16 range.
 
 ## Resources
 
