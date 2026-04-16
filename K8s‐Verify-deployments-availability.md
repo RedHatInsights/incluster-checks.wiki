@@ -182,19 +182,6 @@ oc describe deployment <deployment-name> -n <namespace> | grep -A 5 "Limits\|Req
    oc adm taint nodes <node-name> <taint-key>-
    ```
 
-### Force recreation:
-If all else fails and the deployment is in an inconsistent state:
-```bash
-# Scale down to 0
-oc scale deployment <deployment-name> --replicas=0 -n <namespace>
-
-# Wait for pods to terminate
-oc get pods -n <namespace> -w
-
-# Scale back up
-oc scale deployment <deployment-name> --replicas=<desired-count> -n <namespace>
-```
-
 ### Verify the fix:
 ```bash
 # Check deployment status
