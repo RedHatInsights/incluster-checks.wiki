@@ -60,6 +60,19 @@ Check OVS bridge status and configuration:
 # List all OVS bridges
 ovs-vsctl list-br
 
+# List ports on each bridge
+ovs-vsctl list-ports <bridge-name>
+
+# Check which interfaces are hardware-backed (bridges with these are validated)
+# Physical NICs (have device symlink - no output means no physical NICs):
+ls -d /sys/class/net/*/device
+
+# Bond interfaces (have bonding directory - no output means no bonds):
+ls -d /sys/class/net/*/bonding
+
+# Team interfaces (have team directory - no output means no teams):
+ls -d /sys/class/net/*/team
+
 # Check if bridge is configured as secondary network (OVN localnet)
 oc get nodenetworkconfigurationpolicies.nmstate.io -A -o yaml | grep -A 10 "name: <bridge-name>"
 
