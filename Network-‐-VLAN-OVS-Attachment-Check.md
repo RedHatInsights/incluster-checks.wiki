@@ -55,8 +55,15 @@ ovs-vsctl list-br
 # List all ports on each bridge (checked across all bridges with physical ports)
 ovs-vsctl list-ports <bridge-name>
 
-# Check if port is hardware-backed (physical port detection)
-ls /sys/class/net/<interface>/device
+# Check which interfaces are hardware-backed (used to identify physical ports)
+# Physical NICs (have device symlink - no output means no physical NICs):
+ls -d /sys/class/net/*/device
+
+# Bond interfaces (have bonding directory - no output means no bonds):
+ls -d /sys/class/net/*/bonding
+
+# Team interfaces (have team directory - no output means no teams):
+ls -d /sys/class/net/*/team
 ```
 
 ### Additional Diagnostic Commands
