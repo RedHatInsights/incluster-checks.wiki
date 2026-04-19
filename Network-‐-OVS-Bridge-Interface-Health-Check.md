@@ -6,6 +6,8 @@ This rule checks if OVS bridge interfaces are properly configured on OVN-Kuberne
 
 The rule fails if any primary bridge is DOWN, missing, or lacks a link-local IP. Secondary bridges are identified from NodeNetworkConfigurationPolicy (NNCP) resources with OVN bridge-mappings.
 
+**Note:** Integration bridges that only contain virtual/patch/internal ports are automatically excluded. Only bridges with physical ports or VLANs (external network connectivity) are validated.
+
 ## Prerequisites
 
 - OpenShift cluster with OVN-Kubernetes networking
