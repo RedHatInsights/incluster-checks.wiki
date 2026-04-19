@@ -1,8 +1,10 @@
 ## Description
 
-This rule checks if OVS bridge interfaces are properly configured on OVN-Kubernetes nodes. It validates ALL bridges with physical ports, verifying that each bridge interface exists, is in UP state, and has a link-local IP address (169.254.x.x) assigned by OVN.
+This rule checks if OVS bridge interfaces are properly configured on OVN-Kubernetes nodes. It validates bridges with physical ports, distinguishing between primary bridges and secondary network bridges.
 
-The rule supports multi-bridge setups and checks each bridge with physical ports. It fails if any bridge is DOWN or missing a link-local IP address. Different OVN deployments use different link-local subnets within the 169.254.0.0/16 range (both are valid configurations).
+**Primary bridges** must have an internal port (kernel interface), be in UP state, and have a link-local IP address (169.254.x.x). **Secondary network bridges** (configured for OVN localnet) only need to exist in OVS - they are pure L2 bridges and don't require internal ports or IP addresses.
+
+The rule fails if any primary bridge is DOWN, missing, or lacks a link-local IP. Secondary bridges are identified from NodeNetworkConfigurationPolicy (NNCP) resources with OVN bridge-mappings.
 
 ## Prerequisites
 
@@ -34,39 +36,44 @@ OVS bridge issues cause complete network failure:
 - **Routing failures** - Traffic cannot be properly forwarded
 - **Encapsulation errors** - Geneve/VXLAN tunnels fail
 
+**Secondary network bridges** are pure L2 bridges - missing internal ports or IPs is expected behavior and does not impact cluster operation.
+
 ## Root Cause
 
 Common scenarios causing bridge issues:
 
 - **Bridge link down** - OVS service stopped, bridge deleted or misconfigured, or NetworkManager connection inactive
 - **Missing IP address** - OVN controller not running, ovn-kubernetes pods not started, or network operator failure
+- **Missing internal port (primary bridge)** - NetworkManager failed to create internal port, OVS configuration incomplete, or NNCP policy error
 - **Wrong IP subnet** - Manual IP configuration on bridge or DHCP assigned non-link-local IP
 - **OVS database corruption** - Database file corrupted, bridge configuration lost, or OVS upgrade issues
 
+**Note:** Secondary network bridges (configured for OVN localnet) intentionally lack internal ports and IPs - this is not a failure.
+
 ## Diagnostics
 
-Check OVS bridge status and IP addressing:
+Check OVS bridge status and configuration:
 
 ```bash
-# Check if OVS external bridge exists
+# List all OVS bridges
 ovs-vsctl list-br
 
-# Check which ports are attached to the bridge
-# Replace <bridge-name> with your bridge (typically br-ex)
-ovs-vsctl list-ports <bridge-name>
+# Check if bridge is configured as secondary network (OVN localnet)
+oc get nodenetworkconfigurationpolicies.nmstate.io -A -o yaml | grep -A 10 "name: <bridge-name>"
 
-# Check if ports are hardware-backed (physical port detection)
-# Physical ports have /sys/class/net/{interface}/device
-ls /sys/class/net/<port-name>/device
-
-# Check bridge link state (should be UP for all bridges with physical ports)
+# Check bridge link state (replace <bridge-name> with your bridge, e.g., br-ex)
 ip link show <bridge-name>
 
-# Check bridge IP addressing (should have 169.254.x.x link-local IP)
-ip addr show <bridge-name> | grep inet
+# Check bridge IP addressing (primary bridges should have 169.254.x.x link-local IP)
+ip addr show <bridge-name>
+
+# Check if bridge has internal port (primary bridges need this)
+ovs-appctl dpif/show | grep -A 5 "<bridge-name>:"
 ```
 
-The bridge should exist, have physical ports attached, be UP, and have a link-local IP address in the 169.254.0.0/16 range.
+**Expected for primary bridges:** Bridge interface exists, state is UP, has link-local IP (169.254.x.x), and has internal port in OVS datapath.
+
+**Expected for secondary bridges:** Bridge exists in OVS with physical ports attached. Internal port and IP address are optional (pure L2 forwarding).
 
 ## Resources
 
@@ -75,4 +82,5 @@ The bridge should exist, have physical ports attached, be UP, and have a link-lo
 - [Red Hat KB Article 6997922 - br-ex interface is gone after node reboot](https://access.redhat.com/solutions/6997922)
 - [Open vSwitch - Configuration FAQ](https://docs.openvswitch.org/en/latest/faq/configuration/)
 - [OpenShift - OVN-Kubernetes network provider](https://docs.openshift.com/container-platform/latest/networking/ovn_kubernetes_network_provider/about-ovn-kubernetes.html)
+- [OpenShift - About secondary networks](https://docs.openshift.com/container-platform/latest/networking/multiple_networks/understanding-multiple-networks.html)
 - [OpenShift - Cluster Network Operator](https://docs.openshift.com/container-platform/latest/networking/cluster-network-operator.html)
