@@ -42,24 +42,24 @@ Common scenarios causing physical port issues:
 Check OVS physical port status and configuration:
 
 ```bash
-# List OVS bridges and ports
-ovs-vsctl list-br
+# List ports on bridge (replace <bridge-name> with your bridge, e.g., br-ex)
 ovs-vsctl list-ports <bridge-name>
 
-# Check if a port is hardware-backed (physical port detection)
-# Physical ports have /sys/class/net/{interface}/device
-ls /sys/class/net/<port-name>/device
-# If this path exists, it's a physical port
+# List ALL hardware-backed physical interfaces on the node
+# Physical NICs (have device symlink):
+ls -d /sys/class/net/*/device 2>/dev/null
 
-# Check physical port link state (should be UP)
-# Replace <port-name> with your physical port (e.g., bond0, enp1s0, eth0)
+# Bond interfaces (have bonding directory):
+ls -d /sys/class/net/*/bonding 2>/dev/null
+
+# Team interfaces (have team directory):
+ls -d /sys/class/net/*/team 2>/dev/null
+
+# Check physical port link state (replace <port-name> with interface from list above, e.g., bond0)
 ip link show <port-name>
 
-# Check physical port IP addressing (should have NO IPv4)
+# Check physical port IP addressing (should have NO IPv4 address)
 ip addr show <port-name>
-
-# Verify IP is on bridge, not physical port
-ip addr show <bridge-name>
 ```
 
 **Key points:**
