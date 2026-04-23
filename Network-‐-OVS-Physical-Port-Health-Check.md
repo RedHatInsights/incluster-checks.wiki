@@ -55,6 +55,9 @@ ls -d /sys/class/net/*/bonding 2>/dev/null
 # Team interfaces (have team directory):
 ls -d /sys/class/net/*/team 2>/dev/null
 
+# List all actual VLAN interfaces on the node:
+ls /proc/net/vlan/*
+
 # Check physical port link state (replace <port-name> with interface from list above, e.g., bond0)
 ip link show <port-name>
 
