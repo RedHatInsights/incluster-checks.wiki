@@ -73,6 +73,9 @@ ls -d /sys/class/net/*/bonding
 # Team interfaces (have team directory - no output means no teams):
 ls -d /sys/class/net/*/team
 
+# List all actual VLAN interfaces on the node
+ls /proc/net/vlan/*
+
 # Check if bridge is configured as secondary network (OVN localnet)
 oc get nodenetworkconfigurationpolicies.nmstate.io -A -o yaml | grep -A 10 "name: <bridge-name>"
 
