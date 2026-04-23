@@ -43,6 +43,9 @@ Check which VLAN interfaces are configured for OVS and whether they are attached
 # Get all active VLAN interfaces
 nmcli -t -f NAME,DEVICE connection show --active
 
+# List all actual VLAN interfaces on the node (used to verify interface is a real VLAN)
+ls /proc/net/vlan/*
+
 # Query NNCP resources to identify cluster-wide OVS VLAN configuration
 oc get nodenetworkconfigurationpolicies.nmstate.io -A
 
