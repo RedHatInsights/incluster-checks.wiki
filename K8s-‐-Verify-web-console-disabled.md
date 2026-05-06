@@ -1,5 +1,3 @@
-# K8s - Verify web console is disabled
-
 ## Description
 
 This rule verifies that the OpenShift web console is properly disabled on edge/SNO (Single Node OpenShift) clusters. It checks two conditions:
