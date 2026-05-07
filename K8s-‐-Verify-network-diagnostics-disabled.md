@@ -127,4 +127,4 @@ oc get network.operator.openshift.io cluster -o jsonpath='{.spec.disableNetworkD
 
 ## Resources
 
-- [OpenShift Documentation - Cluster Network Operator](https://docs.openshift.com/container-platform/latest/networking/cluster-network-operator.html)
+- [OpenShift Documentation - Cluster Network Operator](https://docs.redhat.com/en/documentation/openshift_container_platform/4.17/html/networking_operators/cluster-network-operator)
