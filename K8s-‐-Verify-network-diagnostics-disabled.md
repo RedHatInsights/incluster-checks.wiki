@@ -128,5 +128,3 @@ oc get network.operator.openshift.io cluster -o jsonpath='{.spec.disableNetworkD
 ## Resources
 
 - [OpenShift Documentation - Cluster Network Operator](https://docs.openshift.com/container-platform/latest/networking/cluster-network-operator.html)
-- [ZTP SNO Network Diagnostics Disable](https://github.com/openshift-kni/cnf-features-deploy/commit/e4af45709feb13fa6c8635223327b0ef2e2efd9a)
-- [eco-gotests - ZTP Spoke Checker (test 60904)](https://github.com/rh-ecosystem-edge/eco-gotests/blob/main/tests/cnf/ran/gitopsztp/tests/ztp-spoke-checker.go)
