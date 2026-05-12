@@ -1,13 +1,15 @@
 ## Description
 
-This rule verifies that all OpenShift cluster operators are in Available state and not Degraded. Cluster operators are essential components required for the cluster to function properly — they manage core platform capabilities such as authentication, networking, storage, and the API server.
+This rule verifies that all OpenShift cluster operators are in Available state, not Degraded, not stuck Progressing, and are Upgradeable. Cluster operators are essential components required for the cluster to function properly — they manage core platform capabilities such as authentication, networking, storage, and the API server.
 
 The rule retrieves all `ClusterOperator` resources via `oc get clusteroperators -o json` and checks each operator's conditions:
 
-1. The `Available` condition must have `status: "True"`
-2. The `Degraded` condition must not have `status: "True"`
+1. The `Available` condition must have `status: "True"` — **fails** if not
+2. The `Degraded` condition must not have `status: "True"` — **fails** if degraded
+3. The `Progressing` condition should not have `status: "True"` — **warns** if progressing
+4. The `Upgradeable` condition should not have `status: "False"` — **warns** if not upgradeable
 
-If any operator is unavailable or degraded, the rule reports it as failed with details including the operator name, reason, and message.
+If any operator is unavailable or degraded, the rule reports it as **failed**. If operators are progressing or not upgradeable (but otherwise available and not degraded), the rule reports a **warning**.
 
 ## Prerequisites
 
@@ -20,7 +22,7 @@ If cluster operators are not in Available state:
 
 - **Cluster functionality loss**: Core platform features (authentication, networking, ingress, monitoring) may be partially or fully unavailable
 - **Workload disruption**: Applications relying on cluster services (e.g., image registry, DNS, storage) may fail
-- **Upgrade blocking**: Unavailable or degraded operators will block cluster upgrades
+- **Upgrade blocking**: Unavailable, degraded, or not-upgradeable operators will block cluster upgrades
 - **Cascading failures**: One unavailable operator can cause dependent operators to degrade
 
 ## Root Cause
@@ -43,7 +45,7 @@ Common scenarios that may lead to unavailable or degraded cluster operators:
 oc get clusteroperators
 ```
 
-Look for operators with `Available=False` or `Degraded=True`.
+Look for operators with `Available=False`, `Degraded=True`, `Progressing=True`, or `Upgradeable=False`.
 
 ### 2. Get detailed status of a specific operator
 
@@ -53,7 +55,7 @@ oc describe clusteroperator <operator-name>
 
 Look for:
 
-- Conditions section showing Available, Degraded, and Progressing states
+- Conditions section showing Available, Degraded, Progressing, and Upgradeable states
 - Recent events indicating failures or transitions
 - Version information for upgrade-related issues
 
@@ -81,7 +83,7 @@ oc get events --all-namespaces --sort-by='.lastTimestamp' | grep -i operator
 
 ### General approach
 
-1. Identify the specific operator(s) that are unavailable or degraded from the rule output
+1. Identify the specific operator(s) that are unavailable, degraded, progressing, or not upgradeable from the rule output
 2. Check the operator's conditions and events for the root cause
 3. Address the underlying issue (see specific scenarios below)
 
@@ -116,14 +118,27 @@ oc get csr | grep Pending
 oc adm certificate approve <csr-name>
 ```
 
+### If operator is not upgradeable
+
+```
+# Check what is blocking the upgrade
+oc get clusteroperator <operator-name> -o json | jq '.status.conditions[] | select(.type=="Upgradeable")'
+
+# Review operator logs for upgrade blockers
+oc logs -n openshift-<operator-name> deployment/<operator-name> --tail=200 | grep -i upgrade
+```
+
 ### Verify the fix
 
 ```
-# Confirm all operators are Available
+# Confirm all operators are Available and not Degraded
 oc get clusteroperators
 
-# Verify no operators are Degraded
+# Verify no operators are Degraded or unavailable
 oc get clusteroperators -o json | jq '.items[] | select(.status.conditions[] | select(.type=="Available" and .status!="True")) | .metadata.name'
+
+# Verify no operators are Progressing or not Upgradeable
+oc get clusteroperators -o json | jq '.items[] | select(.status.conditions[] | select((.type=="Progressing" and .status=="True") or (.type=="Upgradeable" and .status=="False"))) | .metadata.name'
 ```
 
 ## Resources
