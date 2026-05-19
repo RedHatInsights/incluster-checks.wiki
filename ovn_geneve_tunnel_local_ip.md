@@ -1,5 +1,4 @@
-## ovn_geneve_tunnel_local_ip
-                                                                                                                                                                                                                         Verifies that OVN Geneve tunnel local_ip values match the node's primary IP address.
+Verifies that OVN Geneve tunnel local_ip values match the node's primary IP address.
                                                                                                                                                                                                                        
 ## What it checks                                                                                                                                                                                                    
                                                                                                                                                                                                                        
