@@ -22,4 +22,4 @@ This causes silent inter-node pod connectivity loss while the node remains `Read
                                                                                                                                                                                                                        
 ## Profile                                                                                                                                                                                                           
                                                                                                                                                                                                                        
-This check runs only with `--profile=gpu`.                                                                                                                                                                           
+This check runs only with `--profile=dpf`.                                                                                                                                                                           
