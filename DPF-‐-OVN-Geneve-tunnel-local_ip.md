@@ -6,7 +6,7 @@ Verifies that OVN Geneve tunnel local_ip values match the node's primary IP addr
                                          
 - OVS must be running on the node                                                                                                                                                       
 - Geneve tunnels must be configured (standard OVN-Kubernetes deployment)
-- Run with: --profile=dpf                                                                                                                                                               
+- Run with: `--profile=dpf`
                                          
 ## Impact                                                                                                                                                                               
                                          
@@ -20,11 +20,11 @@ OVN programs Geneve tunnels using each node's IP as the local_ip. If the node's 
 
 Check the node's current primary IP:                                                                                                                                                    
 
-cat /run/nodeip-configuration/primary-ip                                                                                                                                                
+`cat /run/nodeip-configuration/primary-ip`
                                          
 Check the local_ip in Geneve tunnels:                                                                                                                                                   
                                          
-ovs-vsctl show | grep local_ip                                                                                                                                                          
+`ovs-vsctl show | grep local_ip`
   
 Compare the two values. They must match.                                                                                                                                                
                                          
@@ -36,7 +36,7 @@ oc delete pod -n openshift-ovn-kubernetes -l app=ovnkube-node --field-selector s
                                          
 Verify the fix:                                                                                                                                                                         
                                          
-ovs-vsctl show | grep local_ip
+`ovs-vsctl show | grep local_ip`
 
 ## Resources
 
