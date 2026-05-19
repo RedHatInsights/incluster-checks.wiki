@@ -133,4 +133,3 @@ oc get csv -n openshift-workload-availability | grep fence-agents-remediation
 
 - [OpenShift Documentation - Fence Agents Remediation Operator](https://docs.openshift.com/container-platform/4.18/nodes/nodes/eco-fence-agents-remediation-operator.html)
 - [FAR Operator GitHub](https://github.com/medik8s/fence-agents-remediation)
-- [eco-gotests FAR tests](https://github.com/rh-ecosystem-edge/eco-gotests/tree/main/tests/rhwa/far-operator)
