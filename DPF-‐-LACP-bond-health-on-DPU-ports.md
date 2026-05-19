@@ -6,7 +6,7 @@ Verifies that LACP (802.3ad) bond interfaces on DPU-enabled nodes are fully nego
                                                                                                                                                                                           
 - Nodes must be part of a DPF deployment with NVIDIA BlueField-3 DPUs                                                                                                                   
 - Bond interfaces must be configured using 802.3ad (LACP) mode
-- Run with: --profile=dpf                   
+- Run with: `--profile=dpf    `               
                                                                                                                                                                                           
 ## Impact                               
                                                                                                                                                                                           
@@ -23,7 +23,7 @@ A degraded LACP bond causes traffic to flow through a single DPU port, silently 
                                                                                                                                                                                           
 Inspect the bond state on the affected node:                                                                                                                                            
     
-cat /proc/net/bonding/bond0                                                                                                                                                             
+`cat /proc/net/bonding/bond0`                                                                                                                                                
                                          
 Check for:                                                                                                                                                                              
 - MII Status: down on any slave interface
