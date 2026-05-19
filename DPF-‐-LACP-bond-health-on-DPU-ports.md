@@ -35,7 +35,7 @@ Check for:
 - Check physical cable connections on the affected server and switch ports                                                                                                              
 - Verify switch-side LACP configuration (port channel, LACP mode, LACP rate)
 - If churn is detected, check switch-side LACP configuration                                                                                                                            
-- Restart bonding if needed: ip link set bond0 down && ip link set bond0 up                                                                                                             
+- Restart bonding if needed: `ip link set bond0 down && ip link set bond0 up `                                                                                                            
                                                                                                                                                                                           
 ## Resources                                                                                                                                                                            
                                                                                                                                                                                           
