@@ -4,10 +4,9 @@
 This rule validates that all Advanced  Clusters Management (ACM) policies across all namespaces are in a compliant state. ACM policies are used to enforce governance, security, and configuration standards across managed clusters in a multi-cluster environment.
 
 ## Prerequisites
-- OpenShift cluster with Red Hat Advanced Cluster Management (RHACM)
-- Access to the cluster with permissions to list policies across all namespaces
-- The `oc` command-line tool configured and authenticated
-- At least one managed cluster registered with the hub cluster
+- OpenShift cluster with Red Hat Advanced Cluster Management (RHACM) installed
+- RHACM governance policies must be configured in the cluster — the rule is skipped (NOT_APPLICABLE) when the policies CRD is missing or no governance policies are defined
+
 
 ## Impact 
 Non-compliant policies can lead to:
