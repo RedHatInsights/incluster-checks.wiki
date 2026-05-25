@@ -61,23 +61,57 @@ The rule returns resource data with utilization levels for each node:
       "schedulable": true,
       "core_resources": {
         "cpu": {
-          "capacity": "16",
+          "capacity": "16 cores",
           "allocatable": "15800m",
-          "requests": {"allocated": "6933m", "percentage": "43.9%", "utilization_level": "low"},
-          "limits": {"allocated": "2660m", "percentage": "16.8%", "utilization_level": "low"}
+          "requests": {
+            "allocated": "6933m",
+            "percentage": "92%",
+            "utilization_level": "high"
+          },
+          "limits": {
+            "allocated": "2660m",
+            "percentage": "35%",
+            "utilization_level": "low"
+          }
         },
         "memory": {
           "capacity": "64Gi",
           "allocatable": "62Gi",
-          "requests": {"allocated": "25724Mi", "percentage": "40.5%", "utilization_level": "low"},
-          "limits": {"allocated": "30212Mi", "percentage": "47.5%", "utilization_level": "low"}
+          "requests": {
+            "allocated": "25724Mi",
+            "percentage": "83%",
+            "utilization_level": "high"
+          },
+          "limits": {
+            "allocated": "30212Mi",
+            "percentage": "97%",
+            "utilization_level": "high"
+          }
+        },
+        "ephemeral-storage": {
+          "capacity": "191655242229B",
+          "allocatable": "176303616Ki",
+          "requests": {
+            "allocated": "0",
+            "percentage": "0%",
+            "utilization_level": "low"
+          },
+          "limits": {
+            "allocated": "0",
+            "percentage": "0%",
+            "utilization_level": "low"
+          }
         }
       },
       "extended_resources": {
         "nvidia.com/gpu": {
           "capacity": "2",
           "allocatable": "2",
-          "requests": {"allocated": "1", "percentage": "50.0%", "utilization_level": "medium"}
+          "requests": {
+            "allocated": "1",
+            "percentage": "50%",
+            "utilization_level": "medium"
+          }
         }
       }
     }
