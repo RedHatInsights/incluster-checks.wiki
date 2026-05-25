@@ -14,14 +14,6 @@ The **Resources Utilization** rule collects and aggregates cluster resource util
 
 This rule runs at the orchestrator level and aggregates data from all cluster nodes to provide a cluster-wide resource utilization view.
 
-## Prerequisites
-- `oc` CLI tool installed and configured
-- Active connection to OpenShift cluster with valid `KUBECONFIG`
-- Cluster-admin or sufficient permissions to:
-  - List all nodes: `oc get nodes`
-  - Describe nodes: `oc describe node <node-name>`
-  - Query node objects via Kubernetes API
-
 ## Value
 Understanding resource utilization is critical for:
 
