@@ -36,7 +36,7 @@ oc get secret --field-selector=type=kubernetes.io/tls -A
 ```bash
 # Inspect a specific TLS secret's certificate
 # Use -text instead of -enddate for full certificate details
-oc get secret <secret-name> -n <namespace> -o jsonpath='{.data.tls.crt}' | base64 -d | openssl x509 -enddate -noout
+oc get secret <secret-name> -n <namespace> -o jsonpath='{.data.tls\.crt}' | base64 -d | openssl x509 -enddate -noout
 ```
 
 If using cert-manager, check certificate status:
