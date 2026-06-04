@@ -1,5 +1,3 @@
-# K8s ‐ Verify FAR container non-root
-
 ## Description
 
 This rule verifies that the Fence Agents Remediation (FAR) operator pods run as a non-root user with proper security context configuration. Running containers as root is a security risk that can lead to privilege escalation and container breakout.
