@@ -101,3 +101,4 @@ oc get pods -n openshift-workload-availability -l app.kubernetes.io/name=fence-a
 ## Resources
 
 - [OpenShift Documentation - Fence Agents Remediation Operator](https://docs.openshift.com/container-platform/4.18/nodes/nodes/eco-fence-agents-remediation-operator.html)
+- [OpenShift Documentation - Nodes Pods Configuration](https://docs.openshift.com/container-platform/4.18/nodes/pods/nodes-pods-configuring.html)
