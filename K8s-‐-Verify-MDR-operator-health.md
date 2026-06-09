@@ -96,7 +96,7 @@ oc get machinedeletionremediationtemplate --all-namespaces
 
 ## Resources
 
-- Red Hat Workload Availability Documentation
-- MDR Operator GitHub Repository
-- Node Health Check Operator
-- OpenShift Machine API Documentation
+- [Red Hat Workload Availability Documentation](https://docs.redhat.com/en/documentation/workload_availability_for_red_hat_openshift/23.3/html/remediation_fencing_and_maintenance/machine-deletion-remediation-operator-remediate-nodes)
+- [MDR Operator GitHub Repository](https://github.com/medik8s/machine-deletion-remediation)
+- [Node Health Check Operator](https://github.com/medik8s/node-healthcheck-operator)
+- [OpenShift Machine API Documentation](https://docs.openshift.com/container-platform/latest/machine_management/index.html)
