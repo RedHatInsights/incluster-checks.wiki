@@ -92,7 +92,6 @@ oc delete csv -n openshift-workload-availability --all
 **Verify resolution:**
 oc get pods -n openshift-workload-availability
 oc get machinedeletionremediationtemplate --all-namespaces
-```
 
 ## Resources
 
