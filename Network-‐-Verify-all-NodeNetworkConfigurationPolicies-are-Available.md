@@ -83,6 +83,7 @@ For Progressing state: Wait for configuration to complete (may take several minu
 
 For Upgradeable=False: Check the reason field and resolve blocking issues before attempting cluster upgrades
 
+
 ## Resources
 [NMState Operator Documentation](https://docs.openshift.com/container-platform/latest/networking/k8s_nmstate/k8s-nmstate-about-the-k8s-nmstate-operator.html)
 [NodeNetworkConfigurationPolicy Examples](https://nmstate.io/examples.html)
