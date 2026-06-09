@@ -59,33 +59,11 @@ Check node network state:
 
 oc get nodenetworkstate -A
 oc get nns <node-name> -o yaml
-Solution
-Review NNCP condition details:
-
-oc describe nncp <nncp-name>
-Look at the reason and message fields for each condition to understand the root cause.
-
-Fix configuration errors: Update the NNCP spec with correct interface names and settings
-
-oc edit nncp <nncp-name>
-Verify NMState operator health:
-
-oc get csv -n openshift-nmstate
-oc get pods -n openshift-nmstate
-Check node network interfaces:
-
-oc debug node/<node-name> -- ip link show
-Delete and recreate problematic NNCP if configuration is correct but status remains unhealthy:
-
-oc delete nncp <nncp-name>
-oc apply -f <nncp-definition.yaml>
-For Progressing state: Wait for configuration to complete (may take several minutes during node reboot)
-
-For Upgradeable=False: Check the reason field and resolve blocking issues before attempting cluster upgrades
+Resources
+[NMState Operator Documentation](https://docs.openshift.com/container-platform/latest/networking/k8s_nmstate/k8s-nmstate-about-the-k8s-nmstate-operator.html)
+[NodeNetworkConfigurationPolicy Examples](https://nmstate.io/examples.html)
+[Troubleshooting NMState](https://docs.openshift.com/container-platform/latest/networking/k8s_nmstate/k8s-nmstate-troubleshooting-node-network.html)
 
 
-## Resources
-
-- [NMState Operator Documentation](https://docs.openshift.com/container-platform/latest/networking/k8s_nmstate/k8s-nmstate-about-the-k8s-nmstate-operator.html)
-- [NodeNetworkConfigurationPolicy Examples](https://nmstate.io/examples.html)
-- [Troubleshooting NMState](https://docs.openshift.com/container-platform/latest/networking/k8s_nmstate/k8s-nmstate-troubleshooting-node-network.html)
+`##` = top-level section  
+`###` = subsection inside the parent section
