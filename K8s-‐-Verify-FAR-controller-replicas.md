@@ -124,6 +124,7 @@ oc get pods -n openshift-workload-availability -l control-plane=controller-manag
 # Verify all replicas are ready
 oc get deployment fence-agents-remediation-controller-manager -n openshift-workload-availability -o jsonpath='Spec: {.spec.replicas}, Ready: {.status.readyReplicas}{"\n"}'
 Expected output: Spec: 2, Ready: 2
+'''
 
 Resources
 [Fence Agents Remediation Operator Documentation](https://github.com/medik8s/fence-agents-remediation)
