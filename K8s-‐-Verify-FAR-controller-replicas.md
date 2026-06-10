@@ -128,7 +128,7 @@ Expected output: Spec: 2, Ready: 2
 
 
 ## Resources
-[Fence Agents Remediation Operator Documentation](https://github.com/medik8s/fence-agents-remediation)
-[OpenShift Workload Availability Documentation](https://docs.openshift.com/container-platform/latest/nodes/pods/nodes-pods-priority.html)
-[Kubernetes Deployment Documentation](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
-[Leader Election in Kubernetes](https://kubernetes.io/blog/2016/01/simple-leader-election-with-kubernetes/)
+-[Fence Agents Remediation Operator Documentation](https://github.com/medik8s/fence-agents-remediation)
+-[OpenShift Workload Availability Documentation](https://docs.openshift.com/container-platform/latest/nodes/pods/nodes-pods-priority.html)
+-[Kubernetes Deployment Documentation](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
+-[Leader Election in Kubernetes](https://kubernetes.io/blog/2016/01/simple-leader-election-with-kubernetes/)
